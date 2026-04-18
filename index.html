@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Códex das Três Órbitas — Versão dos Cristais</title>
+<title>Códex das Três Órbitas — Revisão III</title>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -58,7 +58,7 @@
 
   .codex-wrap {
     width: 100%;
-    max-width: 860px;
+    max-width: 820px;
     background: var(--parch-light);
     background-image: linear-gradient(160deg, var(--parch-light) 0%, var(--parch-mid) 40%, var(--parch-dark) 100%);
     border-radius: 4px;
@@ -93,14 +93,13 @@
 
   .tab-row {
     display: flex;
-    flex-wrap: wrap;
     gap: 0;
     margin-bottom: 0;
     border-bottom: 2px solid var(--parch-deep);
   }
 
   .tab {
-    flex: 1 1 25%;
+    flex: 1;
     padding: 10px 8px;
     font-family: 'Cinzel', serif;
     font-size: 11px;
@@ -227,14 +226,19 @@
     text-align: center;
   }
 
-  .grid-2 {
+  .glos-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
     margin-top: 14px;
   }
 
-  .glos-entry, .crystal-entry {
+  @media (max-width: 620px) {
+    .glos-grid { grid-template-columns: 1fr; }
+    .codex-inner { padding: 1.75rem 1.15rem; }
+  }
+
+  .glos-entry {
     background: rgba(42,26,8,0.05);
     border: 1px solid var(--parch-deep);
     border-radius: 3px;
@@ -242,16 +246,16 @@
     transition: background 0.2s;
   }
 
-  .glos-entry:hover, .crystal-entry:hover { background: rgba(42,26,8,0.1); }
+  .glos-entry:hover { background: rgba(42,26,8,0.1); }
 
-  .glos-rune, .crystal-glyph {
+  .glos-rune {
     font-size: 30px;
     color: var(--ink);
     line-height: 1;
     margin-bottom: 5px;
   }
 
-  .glos-name, .crystal-name {
+  .glos-name {
     font-family: 'Cinzel', serif;
     font-size: 11px;
     font-weight: 600;
@@ -260,14 +264,14 @@
     letter-spacing: 0.05em;
   }
 
-  .glos-meaning, .crystal-type {
+  .glos-meaning {
     font-size: 12px;
     color: var(--ink-fade);
     margin-bottom: 7px;
     font-style: italic;
   }
 
-  .glos-lore, .crystal-lore {
+  .glos-lore {
     font-size: 11.5px;
     color: var(--ink-ghost);
     line-height: 1.65;
@@ -275,32 +279,6 @@
     padding-top: 6px;
     margin-top: 5px;
   }
-
-  .logic-box {
-    background: rgba(90, 61, 26, 0.08);
-    border: 1px solid rgba(122,26,26,0.25);
-    border-radius: 4px;
-    padding: 14px 16px;
-    margin-top: 14px;
-  }
-
-  .logic-box h3 {
-    font-family: 'Cinzel', serif;
-    font-size: 12px;
-    color: var(--blood);
-    margin-bottom: 8px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-
-  .logic-box p {
-    font-size: 13px;
-    line-height: 1.8;
-    color: var(--ink-fade);
-    margin-bottom: 8px;
-  }
-
-  .logic-box p:last-child { margin-bottom: 0; }
 
   .warn {
     font-size: 12px;
@@ -325,18 +303,12 @@
     text-transform: uppercase;
     opacity: 0.7;
   }
-
-  @media (max-width: 720px) {
-    .grid-2 { grid-template-columns: 1fr; }
-    .codex-inner { padding: 1.75rem 1.15rem; }
-    .tab { flex: 1 1 50%; }
-  }
 </style>
 </head>
 <body>
 
 <h1 class="codex-title">Códex das Três Órbitas</h1>
-<p class="codex-sub">Tratado dos Anéis Selados e das Pedras de Expressão</p>
+<p class="codex-sub">Tratado dos Anéis Selados — Revisão dos Escribas Tardios</p>
 
 <div class="codex-wrap">
   <div class="codex-inner">
@@ -345,32 +317,31 @@
       <button class="tab active" onclick="switchTab('mecanica',this)">I — Mecânica</button>
       <button class="tab" onclick="switchTab('mitos',this)">II — Mitos</button>
       <button class="tab" onclick="switchTab('glossario',this)">III — Glossário</button>
-      <button class="tab" onclick="switchTab('cristais',this)">IV — Cristais</button>
     </div>
 
     <div id="mecanica" class="section active">
       <div class="page">
         <p class="page-label">Prefácio</p>
-        <p class="page-title">Do disco, das runas e das pedras de expressão</p>
+        <p class="page-title">O mecanismo das Três Órbitas</p>
         <p class="page-body drop-cap">
-          Este dispositivo possui três anéis concêntricos, cada qual regido por uma lei imutável. Quarenta runas habitam cada anel, e apenas três, uma por órbita, compõem a identidade correta do artefato.<br><br>
-          Contudo, identidade sem expressão é silêncio. Mesmo quando as três runas corretas são alinhadas, o disco permanece mudo até que lhe seja oferecida a pedra adequada. Os antigos chamavam tais pedras de <em>cristais de expressão</em>, pois não mudavam a natureza do artefato, mas determinavam <em>o que ele faria</em> ao despertar.<br><br>
-          Assim, o iniciado enfrenta dois julgamentos: primeiro discernir <em>quem</em> é o artefato; depois decidir <em>como</em> essa natureza se manifesta. Muitos chegam ao primeiro portão. Poucos atravessam o segundo.
+          Este dispositivo possui três anéis concêntricos, cada qual regido por uma lei imutável. Quarenta runas habitam cada anel, e apenas três, uma por órbita, formam a combinação que rompe o selo.<br><br>
+          As leis abaixo não se rendem ao leitor rápido. O Glossário não foi escrito para entregar respostas, mas para preservar relações, vícios e erros recorrentes entre as runas. Algumas descrições iluminam; outras apenas afastam o olhar do caminho certo.<br><br>
+          O iniciado que procura palavras idênticas fracassa. O iniciado que compara natureza, função e compatibilidade talvez encontre a abertura. As runas podem parecer semelhantes. O mecanismo não as considera iguais.
         </p>
-        <div class="clue-box">
-          “As runas são ossos. Os cristais, respiração. Sem ossos, nada permanece. Sem respiração, nada age.” — Glosa atribuída a Valdrek
-        </div>
       </div>
 
       <div class="page">
         <p class="page-label">Primeira Lei</p>
         <p class="page-title">O anel externo — a lei da passagem</p>
         <p class="page-body">
-          O anel mais externo pertence àquilo que <em>faz a mensagem atravessar</em>. Não ao que a inventa, não ao que a oculta, não ao que a arranca por violência, mas ao que permite que ela chegue intacta de um lado ao outro.<br><br>
+          O anel mais externo pertence àquilo que <em>faz a mensagem atravessar</em>. Não ao que a inventa, não ao que a oculta, não ao que a desvenda por violência, mas ao que permite que ela chegue intacta de um lado ao outro.<br><br>
           O símbolo correto não é fonte nem segredo. Também não é mera revelação. Ele não possui o conteúdo: apenas o conduz. Quem confundir passagem com anúncio, ou passagem com desvelamento, terá diante de si uma porta que parece ouvir, mas não responde.
         </p>
         <div class="clue-box">
-          “A palavra não precisa nascer no canal. Basta que o canal a leve. Muitos veneram o sopro, muitos temem o véu rasgado, mas a pedra só cede àquilo que deixa a voz passar sem tomá-la para si.” — Primeira Tábua
+          “A palavra não precisa nascer no canal. Basta que o canal a leve. Muitos veneram o sopro, muitos temem o véu rasgado, mas a pedra só cede àquilo que deixa a voz passar sem tomá-la para si.” — Valdrek, Primeira Tábua
+        </div>
+        <div class="margin-note">
+          Três runas costumam disputar este anel entre os inexperientes: a que carrega o sopro, a que revela o oculto e a que serve de passagem. Só uma existe para atravessar, e não para anunciar ou arrancar.
         </div>
       </div>
 
@@ -382,7 +353,10 @@
           Ela não guia, não parte, não cicla. Não guarda dois em silêncio, nem faz de dois um conflito imóvel. Sua natureza é a de duas forças em presença mútua, cada uma reconhecendo a outra no próprio ato de existir. Onde não há resposta, ela não existe.
         </p>
         <div class="clue-box">
-          “Há símbolos que são duplos por rachadura, e há símbolos que são duplos por acordo. Não confundas o vínculo com a ferida, nem a companhia com a troca. O anel médio não quer a tensão que paralisa, mas a necessidade de retorno.” — Comentadores Tardios
+          “Há símbolos que são duplos por rachadura, e há símbolos que são duplos por acordo. Não confundas o vínculo com a ferida, nem a companhia com a troca. O anel médio não quer a tensão que paralisa, mas a necessidade de retorno.” — Fragmento dos Comentadores Tardios
+        </div>
+        <div class="margin-note">
+          A runa correta deste anel não se move em direção alguma. Ainda assim, jamais existe sozinha. Quem escolher a dualidade imóvel verá uma metade negar a outra. Quem escolher o par caminhante terá confundido reciprocidade com jornada.
         </div>
       </div>
 
@@ -394,20 +368,10 @@
           Contudo, nem toda marcha convive com toda essência. Há naturezas que recusam a companhia de certos movimentos. O vento repele o que insiste em regressar ao início. O fogo não repousa sobre o que apenas sustenta. Se os anéis exteriores tiverem sido lidos corretamente, duas falsas jornadas se extinguirão por incompatibilidade antes mesmo do último julgamento.
         </p>
         <div class="clue-box">
-          “O centro não descansa. Também não retorna por hábito, nem vive de apoio imóvel, nem pede um segundo corpo para seguir. Quando o sopro verdadeiro tocar o ciclo da terra, haverá recusa. Quando a troca ardente tocar a madeira que só suporta, haverá recusa. O que sobra não precisa ser anunciado.” — Terceiro Fragmento
+          “O centro não descansa. Também não retorna por hábito, nem vive de apoio imóvel, nem pede um segundo corpo para seguir. Quando o sopro verdadeiro tocar o ciclo da terra, haverá recusa. Quando a troca ardente tocar a madeira que só suporta, haverá recusa. O que sobra não precisa ser anunciado.” — Terceiro Fragmento de Valdrek, com glosa posterior
         </div>
-      </div>
-
-      <div class="page">
-        <p class="page-label">Quarta Lei</p>
-        <p class="page-title">A lei dos cristais — a expressão do artefato</p>
-        <p class="page-body">
-          Uma vez formado o nome correto do artefato pelas três runas, ainda resta o último julgamento: escolher o cristal que determina sua expressão. As runas dizem <em>o que a coisa é</em>. O cristal decide <em>o que essa coisa fará</em> ao despertar.<br><br>
-          O cristal não corrige erro anterior. Não salva combinação falsa. Apenas encontra ressonância com a identidade já formada. Quando o cristal é compatível, o disco responde com harmonia. Quando é estranho à natureza montada, o disco pode fechar-se, dispersar a energia ou produzir um efeito lateral imperfeito.<br><br>
-          Os escribas registraram quatro expressões seguras: <em>revelar</em>, <em>proteger</em>, <em>transportar</em> e <em>destrancar</em>. Todas exigem a mesma identidade rúnica correta, mas cada uma pede um cristal distinto.
-        </p>
         <div class="margin-note">
-          O iniciado que resolve apenas as runas descobre o nome do artefato. O iniciado que compreende os cristais decide seu uso. É aqui que o mecanismo deixa de ser charada e passa a ser ferramenta.
+          Observa-se aqui a lei esquecida pelos apressados: as duas primeiras escolhas filtram a terceira. Sem esse entendimento, o iniciado olha para quatro caminhos. Com ele, restam dois. E então o mecanismo cobra a diferença entre parceria e persistência.
         </div>
       </div>
     </div>
@@ -464,15 +428,15 @@
       </div>
 
       <div class="page">
-        <p class="page-label">Mito IV — Das Pedras de Expressão</p>
-        <p class="page-title">Como um só nome produziu quatro usos</p>
+        <p class="page-label">Mito IV — Das Essências que se Recusam</p>
+        <p class="page-title">O vento, a chama e os erros dos iniciados</p>
         <p class="page-body">
-          Quando o primeiro artífice enfim descobriu o nome correto do disco, acreditou ter dominado a obra. Não havia compreendido a malícia dos antigos. Inseriu o nome e recebeu silêncio. Tentou outra vez e ouviu apenas um sopro vazio. Só na terceira tentativa percebeu o sulco oculto no coração da máquina: o encaixe do cristal.<br><br>
-          Testou a pedra límpida e o disco revelou inscrições soterradas sob ferrugem e poeira. Testou a pedra negra e o disco cerrrou-se, repelindo toque e feitiço. Testou a pedra azul e o espaço entre duas portas afastou-se como se tivesse se tornado estrada. Testou a pedra âmbar e os trincos ocultos cederam um a um, como se a máquina tivesse aprendido a reconhecer fechaduras por dentro.<br><br>
-          Foi então que os escribas concluíram que o nome rúnico não dizia o uso do artefato, mas sua essência. O cristal não mudava o que ele era. Apenas dizia em qual direção sua natureza seria empurrada.
+          Os escribas tardios registraram algo que Valdrek apenas insinuara: as escolhas exteriores deixam marcas sobre o último anel. Quando o verdadeiro condutor foi posto no círculo de fora, o ciclo da terra não suportou seu sopro. O retorno pesado, afeito a estações e colheitas, perdeu ressonância diante do ar que apenas atravessa.<br><br>
+          Quando a runa da reciprocidade correta foi posta no círculo do meio, viu-se que ela trazia em si natureza de chama. Não a chama destrutiva, mas a que exige resposta e consome o que permanece passivo. Por isso a madeira do eixo foi recusada. O que só sustenta não abraça o fogo; apenas o carrega até o instante em que cede.<br><br>
+          Assim compreenderam os últimos iniciados que o anel interno jamais deveria ser lido sozinho. Primeiro escolhe-se a passagem. Depois, a reciprocidade. Só então o movimento verdadeiro revela seu rosto entre as falsas marchas.
         </p>
         <div class="margin-note">
-          Este mito existe para impedir o erro dos orgulhosos: achar que resolver a identidade já basta. Não basta. O códex sempre foi um tratado de duas metades.
+          Este mito existe para punir a leitura preguiçosa. Quem ignora as essências tenta resolver o centro como se fosse um enigma isolado. E então tropeça naquilo que o próprio códex já havia decidido.
         </div>
       </div>
     </div>
@@ -484,10 +448,10 @@
         <p class="page-label">Glossário Parcial</p>
         <p class="page-title">Runas identificadas pelos escribas de Valdrek</p>
         <p class="page-body">
-          Nem todas as runas foram decifradas. O que segue é o que os escribas puderam, ou quiseram, registrar. Entre estas estão as três que nomeiam corretamente o artefato. Entre estas também estão as sombras que cercam cada uma delas.
+          Nem todas as runas foram decifradas. O que segue é o que os escribas puderam, ou quiseram, registrar. Entre estas estão as três que abrem o selo. Entre estas também estão as sombras que cercam cada uma delas.
         </p>
 
-        <div class="grid-2">
+        <div class="glos-grid">
           <div class="glos-entry">
             <p class="glos-rune">ᚩ</p>
             <p class="glos-name">Os</p>
@@ -575,73 +539,6 @@
 
         <p class="warn">
           ✦ Os escribas preservaram não apenas as chaves, mas também os enganos mais recorrentes. O mecanismo não recompensa familiaridade com palavras. Recompensa discernimento entre naturezas vizinhas. ✦
-        </p>
-      </div>
-    </div>
-
-    <div id="cristais" class="section">
-      <div class="section-orn">✦ ✦ ✦</div>
-
-      <div class="page">
-        <p class="page-label">Tratado das Pedras</p>
-        <p class="page-title">Os quatro cristais de expressão segura</p>
-        <p class="page-body">
-          As pedras abaixo não alteram a identidade rúnica do artefato. Apenas orientam sua natureza para um uso específico. Inserir cristal errado em combinação correta não costuma destruir a máquina, mas a faz falhar, bloquear-se ou expressar apenas um eco imperfeito da função desejada.
-        </p>
-
-        <div class="grid-2">
-          <div class="crystal-entry">
-            <p class="crystal-glyph">◇</p>
-            <p class="crystal-name">Cristal Límpido</p>
-            <p class="crystal-type">Expressão: Revelar</p>
-            <p class="crystal-lore">Clareza, leitura, remoção de véu sem violência. Quando inserido na identidade correta, torna visível o que estava oculto por poeira, ferrugem, ilusão ou esquecimento.</p>
-          </div>
-
-          <div class="crystal-entry">
-            <p class="crystal-glyph">◆</p>
-            <p class="crystal-name">Cristal Negro</p>
-            <p class="crystal-type">Expressão: Proteger</p>
-            <p class="crystal-lore">Fechamento, recusa, contenção. Não serve para nomear o artefato, mas para fazer com que sua natureza de passagem se torne barreira seletiva, impedindo toque, magia ou leitura indevida.</p>
-          </div>
-
-          <div class="crystal-entry">
-            <p class="crystal-glyph">◈</p>
-            <p class="crystal-name">Cristal Azul</p>
-            <p class="crystal-type">Expressão: Transportar</p>
-            <p class="crystal-lore">Distância dobrada em caminho. Faz a identidade correta tratar separação espacial como percurso. Portas tornam-se estrada; intervalos tornam-se travessia.</p>
-          </div>
-
-          <div class="crystal-entry">
-            <p class="crystal-glyph">⬟</p>
-            <p class="crystal-name">Cristal Âmbar</p>
-            <p class="crystal-type">Expressão: Destrancar</p>
-            <p class="crystal-lore">Reconhecimento de estrutura fechada. Quando a identidade do artefato já é correta, esta pedra a empurra para dentro de dobradiças, trincos, selos e encaixes, abrindo aquilo que foi feito para permanecer preso.</p>
-          </div>
-        </div>
-
-        <div class="logic-box">
-          <h3>Lógica dos cristais</h3>
-          <p><strong>Runas</strong> resolvem a natureza. No disco correto, a combinação rúnica descreve um artefato cuja essência é: <em>passagem</em> + <em>reciprocidade</em> + <em>avanço contínuo</em>.</p>
-          <p><strong>Cristais</strong> resolvem a aplicação. Cada pedra dobra essa mesma essência para um resultado distinto: revelar, proteger, transportar ou destrancar.</p>
-          <p>Por isso o mesmo nome rúnico pode produzir funções diferentes sem deixar de ser o mesmo artefato. O cristal não reescreve a identidade. Apenas a empurra numa direção útil.</p>
-        </div>
-
-        <div class="logic-box">
-          <h3>Leitura prática do sistema</h3>
-          <p>Se o jogador resolver apenas as runas, ele descobre <em>o que o disco é</em>.</p>
-          <p>Se resolver runas e cristal, ele decide <em>o que o disco faz</em>.</p>
-          <p>Se escolher cristal incompatível com o efeito desejado, o disco responde, mas de maneira torta: pode revelar quando o grupo queria abrir, pode fechar quando queriam ler, pode transformar acesso em barreira.</p>
-        </div>
-
-        <div class="logic-box">
-          <h3>Resposta estrutural do puzzle</h3>
-          <p><strong>Identidade rúnica correta:</strong> ᚩ Os, ᚷ Gifu, ᚱ Rad.</p>
-          <p><strong>Uso final:</strong> depende do cristal inserido.</p>
-          <p><strong>Exemplos:</strong> com Límpido, revela inscrições ocultas; com Negro, sela e protege; com Azul, transporta; com Âmbar, destranca mecanismos e fechaduras.</p>
-        </div>
-
-        <p class="warn">
-          ✦ Os antigos não queriam apenas que alguém abrisse o disco. Queriam que apenas alguém capaz de compreender sua natureza escolhesse o uso correto. ✦
         </p>
       </div>
     </div>
