@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Códex das Três Órbitas — Versão dos Cristais</title>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English:ital@0;1&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parch-light: #f5e8c8;
+    --parch-mid:   #e8d4a0;
+    --parch-dark:  #d4b87a;
+    --parch-deep:  #c4a05a;
+    --ink:         #2a1a08;
+    --ink-fade:    #5a3d1a;
+    --ink-ghost:   #8a6a3a;
+    --blood:       #7a1a1a;
+    --gold:        #b8860b;
+    --gold-bright: #d4a017;
+    --shadow-deep: rgba(0,0,0,0.72);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #1a0f05;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, #2a1508 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 80%, #1a0a02 0%, transparent 60%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1rem 4rem;
+    font-family: 'IM Fell English', serif;
+  }
+
+  .codex-title {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--gold-bright);
+    text-shadow: 0 2px 12px rgba(180,130,0,0.5), 0 0 40px rgba(180,100,0,0.2);
+    letter-spacing: 0.04em;
+    margin-bottom: 0.2rem;
+    text-align: center;
+  }
+
+  .codex-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--ink-ghost);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-align: center;
+    margin-bottom: 2rem;
+    opacity: 0.85;
+  }
+
+  .codex-wrap {
+    width: 100%;
+    max-width: 860px;
+    background: var(--parch-light);
+    background-image: linear-gradient(160deg, var(--parch-light) 0%, var(--parch-mid) 40%, var(--parch-dark) 100%);
+    border-radius: 4px;
+    box-shadow:
+      0 0 0 1px var(--parch-deep),
+      0 0 0 4px #1a0f05,
+      0 0 0 5px var(--gold),
+      0 8px 60px var(--shadow-deep),
+      inset 0 0 80px rgba(180,130,50,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .codex-wrap::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 0% 0%, rgba(80,30,5,0.35) 0%, transparent 30%),
+      radial-gradient(ellipse at 100% 0%, rgba(60,20,2,0.3) 0%, transparent 25%),
+      radial-gradient(ellipse at 0% 100%, rgba(70,25,3,0.3) 0%, transparent 28%),
+      radial-gradient(ellipse at 100% 100%, rgba(80,30,5,0.35) 0%, transparent 30%);
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 4px;
+  }
+
+  .codex-inner {
+    position: relative;
+    z-index: 2;
+    padding: 2.5rem 2rem;
+  }
+
+  .tab-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-bottom: 0;
+    border-bottom: 2px solid var(--parch-deep);
+  }
+
+  .tab {
+    flex: 1 1 25%;
+    padding: 10px 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--ink-ghost);
+    background: transparent;
+    border: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    cursor: pointer;
+    text-align: center;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+
+  .tab:hover { color: var(--ink-fade); }
+
+  .tab.active {
+    color: var(--blood);
+    border-bottom-color: var(--blood);
+    background: linear-gradient(to bottom, transparent, rgba(122,26,26,0.05));
+  }
+
+  .section { display: none; padding-top: 1.8rem; }
+  .section.active { display: block; }
+
+  .section-orn {
+    text-align: center;
+    font-size: 18px;
+    color: var(--gold);
+    margin: 0 0 1.4rem;
+    opacity: 0.6;
+    letter-spacing: 0.5em;
+  }
+
+  .page {
+    margin-bottom: 1.65rem;
+    padding-bottom: 1.45rem;
+    border-bottom: 1px solid var(--parch-deep);
+  }
+
+  .page:last-child { border-bottom: none; }
+
+  .page-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-ghost);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+
+  .page-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 13.8px;
+    font-weight: 700;
+    color: var(--blood);
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+
+  .page-body {
+    font-size: 14.7px;
+    color: var(--ink);
+    line-height: 1.92;
+  }
+
+  .page-body em { color: var(--blood); font-style: italic; }
+
+  .drop-cap::first-letter {
+    font-family: 'UnifrakturMaguntia', cursive;
+    font-size: 3.2em;
+    float: left;
+    line-height: 0.78;
+    margin-right: 6px;
+    color: var(--blood);
+    text-shadow: 1px 1px 0 var(--parch-deep);
+  }
+
+  .clue-box {
+    background: rgba(42,26,8,0.07);
+    border-left: 3px solid var(--blood);
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-size: 13px;
+    color: var(--ink-fade);
+    font-style: italic;
+    line-height: 1.8;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .margin-note {
+    background: rgba(122,26,26,0.06);
+    border: 1px dashed rgba(122,26,26,0.4);
+    border-radius: 2px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: var(--blood);
+    font-style: italic;
+    margin: 12px 0 0;
+    line-height: 1.7;
+  }
+
+  .margin-note::before {
+    content: '✦ Nota marginal: ';
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.08em;
+  }
+
+  .poem {
+    font-size: 13.5px;
+    color: var(--ink-fade);
+    line-height: 2.05;
+    font-style: italic;
+    margin: 14px 0 4px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--parch-deep);
+    border-bottom: 1px solid var(--parch-deep);
+    text-align: center;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .glos-entry, .crystal-entry {
+    background: rgba(42,26,8,0.05);
+    border: 1px solid var(--parch-deep);
+    border-radius: 3px;
+    padding: 13px 14px;
+    transition: background 0.2s;
+  }
+
+  .glos-entry:hover, .crystal-entry:hover { background: rgba(42,26,8,0.1); }
+
+  .glos-rune, .crystal-glyph {
+    font-size: 30px;
+    color: var(--ink);
+    line-height: 1;
+    margin-bottom: 5px;
+  }
+
+  .glos-name, .crystal-name {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--blood);
+    margin-bottom: 3px;
+    letter-spacing: 0.05em;
+  }
+
+  .glos-meaning, .crystal-type {
+    font-size: 12px;
+    color: var(--ink-fade);
+    margin-bottom: 7px;
+    font-style: italic;
+  }
+
+  .glos-lore, .crystal-lore {
+    font-size: 11.5px;
+    color: var(--ink-ghost);
+    line-height: 1.65;
+    border-top: 1px solid var(--parch-deep);
+    padding-top: 6px;
+    margin-top: 5px;
+  }
+
+  .logic-box {
+    background: rgba(90, 61, 26, 0.08);
+    border: 1px solid rgba(122,26,26,0.25);
+    border-radius: 4px;
+    padding: 14px 16px;
+    margin-top: 14px;
+  }
+
+  .logic-box h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    color: var(--blood);
+    margin-bottom: 8px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .logic-box p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--ink-fade);
+    margin-bottom: 8px;
+  }
+
+  .logic-box p:last-child { margin-bottom: 0; }
+
+  .warn {
+    font-size: 12px;
+    color: var(--ink-ghost);
+    margin-top: 16px;
+    line-height: 1.7;
+    font-style: italic;
+    text-align: center;
+    border-top: 1px solid var(--parch-deep);
+    padding-top: 12px;
+  }
+
+  .codex-footer {
+    margin-top: 1.4rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--parch-deep);
+    text-align: center;
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    color: var(--ink-ghost);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 720px) {
+    .grid-2 { grid-template-columns: 1fr; }
+    .codex-inner { padding: 1.75rem 1.15rem; }
+    .tab { flex: 1 1 50%; }
+  }
+</style>
+</head>
+<body>
+
+<h1 class="codex-title">Códex das Três Órbitas</h1>
+<p class="codex-sub">Tratado dos Anéis Selados e das Pedras de Expressão</p>
+
+<div class="codex-wrap">
+  <div class="codex-inner">
+
+    <div class="tab-row">
+      <button class="tab active" onclick="switchTab('mecanica',this)">I — Mecânica</button>
+      <button class="tab" onclick="switchTab('mitos',this)">II — Mitos</button>
+      <button class="tab" onclick="switchTab('glossario',this)">III — Glossário</button>
+      <button class="tab" onclick="switchTab('cristais',this)">IV — Cristais</button>
+    </div>
+
+    <div id="mecanica" class="section active">
+      <div class="page">
+        <p class="page-label">Prefácio</p>
+        <p class="page-title">Do disco, das runas e das pedras de expressão</p>
+        <p class="page-body drop-cap">
+          Este dispositivo possui três anéis concêntricos, cada qual regido por uma lei imutável. Quarenta runas habitam cada anel, e apenas três, uma por órbita, compõem a identidade correta do artefato.<br><br>
+          Contudo, identidade sem expressão é silêncio. Mesmo quando as três runas corretas são alinhadas, o disco permanece mudo até que lhe seja oferecida a pedra adequada. Os antigos chamavam tais pedras de <em>cristais de expressão</em>, pois não mudavam a natureza do artefato, mas determinavam <em>o que ele faria</em> ao despertar.<br><br>
+          Assim, o iniciado enfrenta dois julgamentos: primeiro discernir <em>quem</em> é o artefato; depois decidir <em>como</em> essa natureza se manifesta. Muitos chegam ao primeiro portão. Poucos atravessam o segundo.
+        </p>
+        <div class="clue-box">
+          “As runas são ossos. Os cristais, respiração. Sem ossos, nada permanece. Sem respiração, nada age.” — Glosa atribuída a Valdrek
+        </div>
+      </div>
+
+      <div class="page">
+        <p class="page-label">Primeira Lei</p>
+        <p class="page-title">O anel externo — a lei da passagem</p>
+        <p class="page-body">
+          O anel mais externo pertence àquilo que <em>faz a mensagem atravessar</em>. Não ao que a inventa, não ao que a oculta, não ao que a arranca por violência, mas ao que permite que ela chegue intacta de um lado ao outro.<br><br>
+          O símbolo correto não é fonte nem segredo. Também não é mera revelação. Ele não possui o conteúdo: apenas o conduz. Quem confundir passagem com anúncio, ou passagem com desvelamento, terá diante de si uma porta que parece ouvir, mas não responde.
+        </p>
+        <div class="clue-box">
+          “A palavra não precisa nascer no canal. Basta que o canal a leve. Muitos veneram o sopro, muitos temem o véu rasgado, mas a pedra só cede àquilo que deixa a voz passar sem tomá-la para si.” — Primeira Tábua
+        </div>
+      </div>
+
+      <div class="page">
+        <p class="page-label">Segunda Lei</p>
+        <p class="page-title">O anel médio — a lei da reciprocidade</p>
+        <p class="page-body">
+          O anel do meio pertence à runa que existe em dois estados ao mesmo tempo, <em>mas não como hesitação</em>. Não é o par que caminha. Não é a alma dividida em si mesma. Não é a tensão que congela a escolha. É a relação inevitável entre dois lados que só se completam porque um responde ao outro.<br><br>
+          Ela não guia, não parte, não cicla. Não guarda dois em silêncio, nem faz de dois um conflito imóvel. Sua natureza é a de duas forças em presença mútua, cada uma reconhecendo a outra no próprio ato de existir. Onde não há resposta, ela não existe.
+        </p>
+        <div class="clue-box">
+          “Há símbolos que são duplos por rachadura, e há símbolos que são duplos por acordo. Não confundas o vínculo com a ferida, nem a companhia com a troca. O anel médio não quer a tensão que paralisa, mas a necessidade de retorno.” — Comentadores Tardios
+        </div>
+      </div>
+
+      <div class="page">
+        <p class="page-label">Terceira Lei</p>
+        <p class="page-title">O anel interno — a lei do avanço contínuo</p>
+        <p class="page-body">
+          O núcleo do mecanismo exige a runa do <em>movimento que não cessa</em>. Não o ciclo que retorna sempre ao mesmo ponto. Não o eixo que sustenta o giro dos outros. Não o passo que depende de dois. O anel interno quer aquilo que parte, percorre e continua.<br><br>
+          Contudo, nem toda marcha convive com toda essência. Há naturezas que recusam a companhia de certos movimentos. O vento repele o que insiste em regressar ao início. O fogo não repousa sobre o que apenas sustenta. Se os anéis exteriores tiverem sido lidos corretamente, duas falsas jornadas se extinguirão por incompatibilidade antes mesmo do último julgamento.
+        </p>
+        <div class="clue-box">
+          “O centro não descansa. Também não retorna por hábito, nem vive de apoio imóvel, nem pede um segundo corpo para seguir. Quando o sopro verdadeiro tocar o ciclo da terra, haverá recusa. Quando a troca ardente tocar a madeira que só suporta, haverá recusa. O que sobra não precisa ser anunciado.” — Terceiro Fragmento
+        </div>
+      </div>
+
+      <div class="page">
+        <p class="page-label">Quarta Lei</p>
+        <p class="page-title">A lei dos cristais — a expressão do artefato</p>
+        <p class="page-body">
+          Uma vez formado o nome correto do artefato pelas três runas, ainda resta o último julgamento: escolher o cristal que determina sua expressão. As runas dizem <em>o que a coisa é</em>. O cristal decide <em>o que essa coisa fará</em> ao despertar.<br><br>
+          O cristal não corrige erro anterior. Não salva combinação falsa. Apenas encontra ressonância com a identidade já formada. Quando o cristal é compatível, o disco responde com harmonia. Quando é estranho à natureza montada, o disco pode fechar-se, dispersar a energia ou produzir um efeito lateral imperfeito.<br><br>
+          Os escribas registraram quatro expressões seguras: <em>revelar</em>, <em>proteger</em>, <em>transportar</em> e <em>destrancar</em>. Todas exigem a mesma identidade rúnica correta, mas cada uma pede um cristal distinto.
+        </p>
+        <div class="margin-note">
+          O iniciado que resolve apenas as runas descobre o nome do artefato. O iniciado que compreende os cristais decide seu uso. É aqui que o mecanismo deixa de ser charada e passa a ser ferramenta.
+        </div>
+      </div>
+    </div>
+
+    <div id="mitos" class="section">
+      <div class="section-orn">✦ ✦ ✦</div>
+
+      <div class="page">
+        <p class="page-label">Mito I — O Condutor sem Voz</p>
+        <p class="page-title">Como a mensagem encontrou um caminho</p>
+        <p class="page-body drop-cap">
+          No início, os deuses possuíam segredo, sopro e silêncio. Um escondia, outro anunciava, outro lembrava. Ainda assim, nada chegava inteiro aos mortais. O segredo permanecia atrás do véu. O anúncio ardia depressa demais. A lembrança não saía daquilo que já sabia.<br><br>
+          Então surgiu um símbolo mais humilde que todos os outros. Não trazia conteúdo, não rasgava mistério, não reivindicava origem. Sua única virtude era deixar que a voz passasse sem ser alterada pelo caminho. Por isso foi gravado nas bocas dos oráculos, nos corredores dos templos e nas margens dos decretos que precisavam cruzar fronteiras.<br><br>
+          Muitos o confundiram com a runa do sopro, pois toda mensagem parece nascer do ar. Outros o confundiram com a runa que arranca o véu, pois toda verdade revelada parece ter atravessado uma porta. Mas uma coisa é anunciar; outra, desvelar. O condutor não faz nenhuma das duas. Ele apenas leva.
+        </p>
+        <div class="poem">
+          O sopro chama.<br>
+          O véu se rompe.<br>
+          Mas só a passagem<br>
+          permite que a palavra chegue inteira.
+        </div>
+      </div>
+
+      <div class="page">
+        <p class="page-label">Mito II — O Pacto sem Estrada</p>
+        <p class="page-title">A runa que só existe quando há resposta</p>
+        <p class="page-body drop-cap">
+          Houve um tempo em que os quarenta símbolos disputavam o centro do mecanismo. A runa da dualidade apresentou-se primeiro, alegando conter dois lados em si. Foi recusada, porque em seu interior cada lado vigia o outro sem jamais tocá-lo. Sua duplicidade é ferida, não intercâmbio.<br><br>
+          Depois apresentou-se a runa do par cavalgante, que mostrou dois corpos marchando como um só. Também foi recusada, porque seu vínculo é estrada e direção. O centro do mecanismo não queria companhia em movimento, mas resposta mútua em repouso.<br><br>
+          Por fim ergueu-se a runa da troca. Não a troca vulgar de mercadores, mas a lei mais antiga pela qual uma mão só existe enquanto a outra recebe, e o receber altera para sempre o gesto de dar. Ela não é duas coisas por ruptura, nem duas por viagem, nem duas por alegoria humana. Ela é duas por reciprocidade inevitável. Sem retorno, deixa de ser o que é.
+        </p>
+        <div class="poem">
+          Não sou a rachadura.<br>
+          Não sou a caravana.<br>
+          Não sou o homem cindido entre razão e sangue.<br>
+          Sou o gesto que chama resposta.
+        </div>
+      </div>
+
+      <div class="page">
+        <p class="page-label">Mito III — O Caminhante que Não Volta</p>
+        <p class="page-title">A runa que persiste além do ciclo</p>
+        <p class="page-body drop-cap">
+          Quatro símbolos disputaram o centro final. O primeiro era o ciclo, belo e sedutor, porque girava sem cessar. Mas seu giro era prisão: tudo o que tocava acabava regressando ao ponto de onde partira. O mecanismo o rejeitou, pois o selo exige avanço, não retorno adornado.<br><br>
+          O segundo era o eixo, digno e antigo, que sustentava o mundo inteiro. Também foi rejeitado, porque sustentar não é mover. O terceiro era o par montado, forte e harmônico, mas dependia sempre de um segundo corpo para partir. O núcleo do selo não aceita dependência onde exige persistência.<br><br>
+          Restou então a runa da jornada. Ela não pede companhia, não retorna por costume, não sustenta sem agir. Vai. Continua. E por continuar, mantém os outros anéis significando alguma coisa.
+        </p>
+        <div class="poem">
+          O ciclo volta.<br>
+          O eixo aguenta.<br>
+          O par concorda.<br>
+          Só a jornada prossegue.
+        </div>
+      </div>
+
+      <div class="page">
+        <p class="page-label">Mito IV — Das Pedras de Expressão</p>
+        <p class="page-title">Como um só nome produziu quatro usos</p>
+        <p class="page-body">
+          Quando o primeiro artífice enfim descobriu o nome correto do disco, acreditou ter dominado a obra. Não havia compreendido a malícia dos antigos. Inseriu o nome e recebeu silêncio. Tentou outra vez e ouviu apenas um sopro vazio. Só na terceira tentativa percebeu o sulco oculto no coração da máquina: o encaixe do cristal.<br><br>
+          Testou a pedra límpida e o disco revelou inscrições soterradas sob ferrugem e poeira. Testou a pedra negra e o disco cerrrou-se, repelindo toque e feitiço. Testou a pedra azul e o espaço entre duas portas afastou-se como se tivesse se tornado estrada. Testou a pedra âmbar e os trincos ocultos cederam um a um, como se a máquina tivesse aprendido a reconhecer fechaduras por dentro.<br><br>
+          Foi então que os escribas concluíram que o nome rúnico não dizia o uso do artefato, mas sua essência. O cristal não mudava o que ele era. Apenas dizia em qual direção sua natureza seria empurrada.
+        </p>
+        <div class="margin-note">
+          Este mito existe para impedir o erro dos orgulhosos: achar que resolver a identidade já basta. Não basta. O códex sempre foi um tratado de duas metades.
+        </div>
+      </div>
+    </div>
+
+    <div id="glossario" class="section">
+      <div class="section-orn">✦ ✦ ✦</div>
+
+      <div class="page">
+        <p class="page-label">Glossário Parcial</p>
+        <p class="page-title">Runas identificadas pelos escribas de Valdrek</p>
+        <p class="page-body">
+          Nem todas as runas foram decifradas. O que segue é o que os escribas puderam, ou quiseram, registrar. Entre estas estão as três que nomeiam corretamente o artefato. Entre estas também estão as sombras que cercam cada uma delas.
+        </p>
+
+        <div class="grid-2">
+          <div class="glos-entry">
+            <p class="glos-rune">ᚩ</p>
+            <p class="glos-name">Os</p>
+            <p class="glos-meaning">Voz Divina</p>
+            <p class="glos-lore">Canal entre os mundos. Não cria a mensagem, não a toma para si, não a revela por ruptura. Sua natureza é de ar e passagem. Onde há travessia intacta, seu sinal costuma estar presente.</p>
+          </div>
+
+          <div class="glos-entry">
+            <p class="glos-rune">ᚬ</p>
+            <p class="glos-name">Ansuz</p>
+            <p class="glos-meaning">Mensagem e Sopro</p>
+            <p class="glos-lore">Anuncia, convoca, leva o alento da palavra. Muitos a escolhem quando buscam passagem, mas seu impulso ainda carrega algo de origem e proclamação. Nem todo anúncio sabe conduzir.</p>
+          </div>
+
+          <div class="glos-entry">
+            <p class="glos-rune">ᛈ</p>
+            <p class="glos-name">Peorth</p>
+            <p class="glos-meaning">Mistério Revelado</p>
+            <p class="glos-lore">Abre o véu e arranca do oculto aquilo que estava encoberto. Parece passagem aos olhos apressados, mas sua função é desvelar. A revelação não é o mesmo que o caminho por onde algo atravessa.</p>
+          </div>
+
+          <div class="glos-entry">
+            <p class="glos-rune">ᚷ</p>
+            <p class="glos-name">Gifu</p>
+            <p class="glos-meaning">Equilíbrio de Troca</p>
+            <p class="glos-lore">Dois lados em reconhecimento mútuo. Não é só dar nem só receber. Existe apenas quando uma resposta encontra a outra. Sua natureza é de fogo vivo: depende de contato, retorno e presença recíproca.</p>
+          </div>
+
+          <div class="glos-entry">
+            <p class="glos-rune">ᛂ</p>
+            <p class="glos-name">E</p>
+            <p class="glos-meaning">Dualidade</p>
+            <p class="glos-lore">Dois estados presos na mesma forma. Tensão sem resolução, vigília entre opostos, divisão que permanece alerta. Muitos a confundem com reciprocidade, mas nela cada metade guarda a própria distância.</p>
+          </div>
+
+          <div class="glos-entry">
+            <p class="glos-rune">ᛖ</p>
+            <p class="glos-name">Ehwaz</p>
+            <p class="glos-meaning">Parceria e Cavalo</p>
+            <p class="glos-lore">Dois corpos, um rumo. União em movimento, acordo que parte e alcança. Nunca está sozinha, mas seu vínculo exige estrada. Confundi-la com troca é erro comum; confundi-la com jornada, erro ainda maior.</p>
+          </div>
+
+          <div class="glos-entry">
+            <p class="glos-rune">ᛗ</p>
+            <p class="glos-name">Mannaz</p>
+            <p class="glos-meaning">Essência Humana</p>
+            <p class="glos-lore">O ser humano como reunião de interior e exterior, razão e impulso, carne e pensamento. Sua duplicidade é íntima e filosófica, não relacional. Ela abriga contraste dentro de si, mas não exige resposta de outro.</p>
+          </div>
+
+          <div class="glos-entry">
+            <p class="glos-rune">ᚱ</p>
+            <p class="glos-name">Rad</p>
+            <p class="glos-meaning">Jornada e Roda</p>
+            <p class="glos-lore">Movimento que prossegue. Não retorna por dever de ciclo, não depende de par, não sustenta sem agir. A roda que continua, a estrada que não se fecha. É escolhida pelos que sabem diferenciar persistência de repetição.</p>
+          </div>
+
+          <div class="glos-entry">
+            <p class="glos-rune">ᛃ</p>
+            <p class="glos-name">Jera</p>
+            <p class="glos-meaning">Ciclo Natural</p>
+            <p class="glos-lore">Colheita, retorno, giro sazonal, promessa de recomeço. Sua natureza se inclina à terra e ao retorno. Parece movimento suficiente aos olhos apressados, mas tudo o que toca acaba por regressar ao início.</p>
+          </div>
+
+          <div class="glos-entry">
+            <p class="glos-rune">ᛇ</p>
+            <p class="glos-name">Eihwaz</p>
+            <p class="glos-meaning">Eixo do Mundo</p>
+            <p class="glos-lore">Sustenta o giro sem girar. Madeira antiga, coluna silenciosa, permanência que permite aos outros mover-se. Sua natureza é de suporte e tronco. Respeitável, mas passiva. Útil a todos, idêntica a nenhum caminhar.</p>
+          </div>
+
+          <div class="glos-entry">
+            <p class="glos-rune">ᚦ</p>
+            <p class="glos-name">Thorn</p>
+            <p class="glos-meaning">Proteção e Espinhos</p>
+            <p class="glos-lore">Guarda o que já existe e fere o que avança sem permissão. Foi mantida neste glossário para lembrar que nem toda força protetora possui relação com passagem, reciprocidade ou jornada.</p>
+          </div>
+
+          <div class="glos-entry">
+            <p class="glos-rune">ᛏ</p>
+            <p class="glos-name">Tiwaz</p>
+            <p class="glos-meaning">Justiça e Estrela</p>
+            <p class="glos-lore">Aponta, orienta, estabelece direção vertical e ideal. Serve aos que buscam norte, não aos que precisam caminhar por si mesmos. Foi preservada aqui como lembrança de que guiar não é avançar.</p>
+          </div>
+        </div>
+
+        <p class="warn">
+          ✦ Os escribas preservaram não apenas as chaves, mas também os enganos mais recorrentes. O mecanismo não recompensa familiaridade com palavras. Recompensa discernimento entre naturezas vizinhas. ✦
+        </p>
+      </div>
+    </div>
+
+    <div id="cristais" class="section">
+      <div class="section-orn">✦ ✦ ✦</div>
+
+      <div class="page">
+        <p class="page-label">Tratado das Pedras</p>
+        <p class="page-title">Os quatro cristais de expressão segura</p>
+        <p class="page-body">
+          As pedras abaixo não alteram a identidade rúnica do artefato. Apenas orientam sua natureza para um uso específico. Inserir cristal errado em combinação correta não costuma destruir a máquina, mas a faz falhar, bloquear-se ou expressar apenas um eco imperfeito da função desejada.
+        </p>
+
+        <div class="grid-2">
+          <div class="crystal-entry">
+            <p class="crystal-glyph">◇</p>
+            <p class="crystal-name">Cristal Límpido</p>
+            <p class="crystal-type">Expressão: Revelar</p>
+            <p class="crystal-lore">Clareza, leitura, remoção de véu sem violência. Quando inserido na identidade correta, torna visível o que estava oculto por poeira, ferrugem, ilusão ou esquecimento.</p>
+          </div>
+
+          <div class="crystal-entry">
+            <p class="crystal-glyph">◆</p>
+            <p class="crystal-name">Cristal Negro</p>
+            <p class="crystal-type">Expressão: Proteger</p>
+            <p class="crystal-lore">Fechamento, recusa, contenção. Não serve para nomear o artefato, mas para fazer com que sua natureza de passagem se torne barreira seletiva, impedindo toque, magia ou leitura indevida.</p>
+          </div>
+
+          <div class="crystal-entry">
+            <p class="crystal-glyph">◈</p>
+            <p class="crystal-name">Cristal Azul</p>
+            <p class="crystal-type">Expressão: Transportar</p>
+            <p class="crystal-lore">Distância dobrada em caminho. Faz a identidade correta tratar separação espacial como percurso. Portas tornam-se estrada; intervalos tornam-se travessia.</p>
+          </div>
+
+          <div class="crystal-entry">
+            <p class="crystal-glyph">⬟</p>
+            <p class="crystal-name">Cristal Âmbar</p>
+            <p class="crystal-type">Expressão: Destrancar</p>
+            <p class="crystal-lore">Reconhecimento de estrutura fechada. Quando a identidade do artefato já é correta, esta pedra a empurra para dentro de dobradiças, trincos, selos e encaixes, abrindo aquilo que foi feito para permanecer preso.</p>
+          </div>
+        </div>
+
+        <div class="logic-box">
+          <h3>Lógica dos cristais</h3>
+          <p><strong>Runas</strong> resolvem a natureza. No disco correto, a combinação rúnica descreve um artefato cuja essência é: <em>passagem</em> + <em>reciprocidade</em> + <em>avanço contínuo</em>.</p>
+          <p><strong>Cristais</strong> resolvem a aplicação. Cada pedra dobra essa mesma essência para um resultado distinto: revelar, proteger, transportar ou destrancar.</p>
+          <p>Por isso o mesmo nome rúnico pode produzir funções diferentes sem deixar de ser o mesmo artefato. O cristal não reescreve a identidade. Apenas a empurra numa direção útil.</p>
+        </div>
+
+        <div class="logic-box">
+          <h3>Leitura prática do sistema</h3>
+          <p>Se o jogador resolver apenas as runas, ele descobre <em>o que o disco é</em>.</p>
+          <p>Se resolver runas e cristal, ele decide <em>o que o disco faz</em>.</p>
+          <p>Se escolher cristal incompatível com o efeito desejado, o disco responde, mas de maneira torta: pode revelar quando o grupo queria abrir, pode fechar quando queriam ler, pode transformar acesso em barreira.</p>
+        </div>
+
+        <div class="logic-box">
+          <h3>Resposta estrutural do puzzle</h3>
+          <p><strong>Identidade rúnica correta:</strong> ᚩ Os, ᚷ Gifu, ᚱ Rad.</p>
+          <p><strong>Uso final:</strong> depende do cristal inserido.</p>
+          <p><strong>Exemplos:</strong> com Límpido, revela inscrições ocultas; com Negro, sela e protege; com Azul, transporta; com Âmbar, destranca mecanismos e fechaduras.</p>
+        </div>
+
+        <p class="warn">
+          ✦ Os antigos não queriam apenas que alguém abrisse o disco. Queriam que apenas alguém capaz de compreender sua natureza escolhesse o uso correto. ✦
+        </p>
+      </div>
+    </div>
+
+    <div class="codex-footer">
+      Cópia autorizada pelos Escribas de Valdrek &nbsp;·&nbsp; Uso restrito aos iniciados &nbsp;·&nbsp; Anno Incerto
+    </div>
+
+  </div>
+</div>
+
+<script>
+function switchTab(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
